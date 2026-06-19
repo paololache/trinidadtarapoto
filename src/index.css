@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 214 100% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 100% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 100% 12%;
+
+    /* Brand palette — Verde #03989e (primary), Azul #004aad, Amarillo #ffde59, Plomo #e6e6e6 */
+    --primary: 183 96% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 183 90% 42%;
+
+    --secondary: 183 60% 94%;
+    --secondary-foreground: 183 90% 18%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 214 20% 38%;
+
+    /* Azul de marca como accent */
+    --accent: 214 100% 34%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Amarillo de marca (uso puntual via tokens custom) */
+    --brand-yellow: 49 100% 67%;
+    --brand-yellow-foreground: 214 100% 12%;
+    --brand-gray: 0 0% 90%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 183 96% 32%;
+
+    --radius: 1rem;
+
+    /* Custom */
+    --gradient-hero: linear-gradient(135deg, hsl(183 96% 28%) 0%, hsl(183 90% 40%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(183 60% 96%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(183 96% 32%), hsl(214 100% 34%));
+    --shadow-soft: 0 10px 40px -10px hsl(183 96% 32% / 0.18);
+    --shadow-card: 0 4px 20px -4px hsl(214 60% 20% / 0.10);
+    --shadow-glow: 0 20px 60px -20px hsl(183 90% 42% / 0.45);
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 195 40% 6%;
+    --foreground: 195 20% 96%;
+    --card: 195 40% 8%;
+    --card-foreground: 195 20% 96%;
+    --popover: 195 40% 8%;
+    --popover-foreground: 195 20% 96%;
+    --primary: 178 65% 48%;
+    --primary-foreground: 195 40% 6%;
+    --secondary: 195 30% 14%;
+    --secondary-foreground: 195 20% 96%;
+    --muted: 195 30% 14%;
+    --muted-foreground: 195 15% 65%;
+    --accent: 16 88% 58%;
+    --accent-foreground: 0 0% 100%;
+    --border: 195 30% 18%;
+    --input: 195 30% 18%;
+    --ring: 178 65% 48%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-soft { background: var(--gradient-soft); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: all 0.3s var(--transition-smooth); }
+}
